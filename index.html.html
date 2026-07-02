@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Своя музыка за 1 час — гайд Дмитрия</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark:    #0D0720;
+    --card:    #1A0E35;
+    --card2:   #221445;
+    --pink:    #FF2EC4;
+    --cyan:    #00F0FF;
+    --lilac:   #B98EFF;
+    --white:   #FFFFFF;
+    --grey:    #9B89BE;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,46,196,0.12) 0%, transparent 70%);
+    top: -100px; left: -150px;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,240,255,0.09) 0%, transparent 70%);
+    bottom: -80px; right: -100px;
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+  .hero h1 .accent { color: var(--pink); }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--lilac);
+    max-width: 560px;
+    line-height: 1.5;
+    margin-bottom: 40px;
+  }
+
+  .cta-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+
+  .btn-main {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink), #c400a0);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 18px 48px;
+    border-radius: 100px;
+    text-decoration: none;
+    box-shadow: 0 0 32px rgba(255,46,196,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: -0.3px;
+  }
+  .btn-main:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 48px rgba(255,46,196,0.55);
+  }
+  .price-note {
+    font-size: 14px;
+    color: var(--grey);
+  }
+  .price-note strong { color: var(--cyan); }
+
+  /* hero proof row */
+  .proof-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 600px;
+  }
+  .proof-pill {
+    background: var(--card);
+    border: 1px solid rgba(185,142,255,0.25);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--lilac);
+    white-space: nowrap;
+  }
+  .proof-pill span { color: var(--cyan); font-weight: 700; }
+
+  /* ── SECTION ── */
+  section { padding: 80px 24px; max-width: 760px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+  }
+  h2 .c { color: var(--cyan); }
+
+  /* ── STORY ── */
+  .story-card {
+    background: var(--card);
+    border: 1px solid rgba(185,142,255,0.2);
+    border-radius: 16px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .story-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px; left: 20px;
+    font-size: 120px;
+    color: var(--pink);
+    opacity: 0.1;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .story-card p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #ddd;
+    margin-bottom: 16px;
+  }
+  .story-card p:last-child { margin-bottom: 0; }
+  .story-card .highlight {
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  /* ── FOR WHOM ── */
+  .for-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media(max-width:540px) { .for-list { grid-template-columns: 1fr; } }
+  .for-item {
+    background: var(--card);
+    border: 1px solid rgba(0,240,255,0.15);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .for-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .for-item p { font-size: 14px; line-height: 1.55; color: #ccc; }
+
+  /* ── WHAT INSIDE ── */
+  .inside-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media(max-width:600px) { .inside-grid { grid-template-columns: 1fr; } }
+  .inside-card {
+    background: var(--card2);
+    border: 1px solid rgba(255,46,196,0.2);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .inside-card .icon { font-size: 32px; margin-bottom: 12px; }
+  .inside-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--pink); }
+  .inside-card p { font-size: 13px; color: var(--grey); line-height: 1.5; }
+
+  /* ── RESULT ── */
+  .result-box {
+    background: linear-gradient(135deg, rgba(0,240,255,0.08), rgba(255,46,196,0.06));
+    border: 1px solid rgba(0,240,255,0.3);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+  }
+  .result-num {
+    font-size: clamp(48px, 10vw, 80px);
+    font-weight: 900;
+    color: var(--cyan);
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -2px;
+  }
+  .result-desc {
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+  .result-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .result-pill {
+    background: rgba(185,142,255,0.12);
+    border: 1px solid rgba(185,142,255,0.3);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--lilac);
+  }
+
+  /* ── STEPS ── */
+  .steps { display: flex; flex-direction: column; gap: 16px; }
+  .step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px 24px;
+    border: 1px solid rgba(185,142,255,0.15);
+  }
+  .step-num {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--pink);
+    background: rgba(255,46,196,0.12);
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-body h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .step-body p { font-size: 13px; color: var(--grey); line-height: 1.5; }
+
+  /* ── COMPARE ── */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media(max-width:500px) { .compare { grid-template-columns: 1fr; } }
+  .compare-card { border-radius: 16px; padding: 24px; }
+  .compare-card.bad {
+    background: rgba(255,46,196,0.06);
+    border: 1px solid rgba(255,46,196,0.2);
+  }
+  .compare-card.good {
+    background: rgba(0,240,255,0.06);
+    border: 1px solid rgba(0,240,255,0.25);
+  }
+  .compare-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--grey);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .compare-card.good h4 { color: var(--cyan); }
+  .compare-card.bad h4 { color: var(--pink); }
+  .compare-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    margin-bottom: 10px; font-size: 14px; color: #ccc; line-height: 1.45;
+  }
+  .compare-item .ic { flex-shrink: 0; }
+
+  /* ── PRICE ── */
+  .price-section { text-align: center; }
+  .price-card {
+    background: var(--card);
+    border: 2px solid var(--pink);
+    border-radius: 24px;
+    padding: 48px 40px;
+    max-width: 420px;
+    margin: 0 auto;
+    box-shadow: 0 0 60px rgba(255,46,196,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .price-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+  }
+  .price-big {
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .price-sub { font-size: 14px; color: var(--grey); margin-bottom: 28px; }
+  .price-includes { text-align: left; margin-bottom: 32px; }
+  .price-line {
+    display: flex; gap: 10px; align-items: center;
+    font-size: 14px; color: #ddd; padding: 8px 0;
+    border-bottom: 1px solid rgba(185,142,255,0.1);
+  }
+  .price-line:last-child { border-bottom: none; }
+  .price-line .check { color: var(--cyan); font-weight: 700; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 24px;
+    text-align: center;
+    border-top: 1px solid rgba(185,142,255,0.1);
+    color: var(--grey);
+    font-size: 13px;
+  }
+
+  /* divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(185,142,255,0.2), transparent);
+    margin: 0 auto;
+    max-width: 760px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">PDF-гайд · Чек-лист · Шаблоны промтов</div>
+  <h1>Своя музыка<br><span class="accent">за 1 час</span></h1>
+  <p class="hero-sub">Как создать эксклюзивный трек для Reels и Shorts без слуха, без музыкального образования и без знания английского — используя только бесплатные нейросети</p>
+  <div class="cta-block">
+    <a href="СЮДА_ССЫЛКУ_НА_PRODAMUS" class="btn-main">Купить гайд за 990 ₽</a>
+    <p class="price-note">После оплаты PDF придёт на email <strong>автоматически</strong></p>
+  </div>
+  <div class="proof-row">
+    <div class="proof-pill">⏱ Результат через <span>1 час</span></div>
+    <div class="proof-pill">🎵 <span>10 вариантов</span> песни в день</div>
+    <div class="proof-pill">💸 Бесплатные инструменты</div>
+    <div class="proof-pill">🎓 Без образования</div>
+    <div class="proof-pill">🌍 Без знания английского</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STORY -->
+<section>
+  <p class="section-label">История автора</p>
+  <h2>Если смог я — <span class="c">сможешь и ты</span></h2>
+  <div class="story-card">
+    <p>Меня зовут Дмитрий. Мне 55 лет. 25 лет я проработал в литейном производстве — формовщиком, заливщиком, термистом. Никогда профессионально не учился музыке. Нет поставленного голоса. Нет музыкального слуха в классическом понимании.</p>
+    <p>Около года назад я начал создавать музыку в нейросети SUNO — полностью бесплатно. Методом проб и ошибок, без чьей-либо помощи. Потратил <span class="highlight">полгода</span> на то, чтобы найти рабочую методику.</p>
+    <p>Сегодня у меня <span class="highlight">7 готовых альбомов</span>. Треки звучат так, будто их записали в профессиональной студии. В этом гайде я собрал всё, до чего доходил сам — чтобы ты прошёл этот путь <span class="highlight">за 1 час, а не за полгода.</span></p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOR WHOM -->
+<section>
+  <p class="section-label">Для кого</p>
+  <h2>Тебе подойдёт, если ты</h2>
+  <div class="for-list">
+    <div class="for-item">
+      <div class="for-icon">🎬</div>
+      <p><strong>Блогер или контентмейкер</strong> — нужна уникальная музыка для Reels и Shorts без авторских прав</p>
+    </div>
+    <div class="for-item">
+      <div class="for-icon">🎁</div>
+      <p><strong>Хочешь сделать подарок</strong> — персональная песня на свадьбу, юбилей или день рождения</p>
+    </div>
+    <div class="for-item">
+      <div class="for-icon">🎵</div>
+      <p><strong>Мечтал написать свою песню</strong> — но думал, что без слуха и образования это невозможно</p>
+    </div>
+    <div class="for-item">
+      <div class="for-icon">👨‍👩‍👧</div>
+      <p><strong>Родитель</strong> — хочешь создать особенную песню для своего ребёнка</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHAT INSIDE -->
+<section>
+  <p class="section-label">Содержание</p>
+  <h2>Что внутри <span class="c">гайда</span></h2>
+  <div class="inside-grid">
+    <div class="inside-card">
+      <div class="icon">📋</div>
+      <h3>PDF-гайд</h3>
+      <p>Пошаговая инструкция со скриншотами — от идеи до готового MP3</p>
+    </div>
+    <div class="inside-card">
+      <div class="icon">✅</div>
+      <h3>Чек-лист</h3>
+      <p>10 шагов для распечатки — чтобы ничего не пропустить с первого раза</p>
+    </div>
+    <div class="inside-card">
+      <div class="icon">⚡</div>
+      <h3>Шаблоны промтов</h3>
+      <p>Готовые запросы для Алисы и SUNO — под подарок, контент и творчество</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESULT -->
+<section>
+  <p class="section-label">Результат</p>
+  <h2>Что ты получишь</h2>
+  <div class="result-box">
+    <div class="result-num">10</div>
+    <p class="result-desc">вариантов своей песни — <strong>уже сегодня вечером</strong><br>и так каждый день, бесплатно</p>
+    <div class="result-grid">
+      <div class="result-pill">🎧 Профессиональное звучание</div>
+      <div class="result-pill">⏱ Максимум 1 час</div>
+      <div class="result-pill">💰 Только бесплатные инструменты</div>
+      <div class="result-pill">🔄 Можно повторять ежедневно</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section>
+  <p class="section-label">Процесс</p>
+  <h2>Как это работает</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Выбираешь стиль и референс</h4>
+        <p>Определяешь жанр и находишь песню, которая тебя цепляет — она станет ориентиром для нейросети</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Яндекс Алиса пишет текст</h4>
+        <p>Просишь Алису написать текст песни под твою тему — бесплатно и без ограничений по количеству попыток</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Алиса пишет промт для звучания</h4>
+        <p>Просишь Алису составить промт для SUNO на основе выбранного референса — это ключевой лайфхак</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>SUNO генерирует 2 трека за раз</h4>
+        <p>Вставляешь текст и промт в SUNO — за одну генерацию получаешь сразу 2 готовые композиции</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Скачиваешь понравившийся MP3</h4>
+        <p>Выбираешь лучший вариант и скачиваешь готовый файл — твоя первая песня готова</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPARE -->
+<section>
+  <p class="section-label">Сравнение</p>
+  <h2>Гайд или <span class="c">заказать у других?</span></h2>
+  <div class="compare">
+    <div class="compare-card bad">
+      <h4>❌ Заказать песню</h4>
+      <div class="compare-item"><span class="ic">💸</span> 250–1650 ₽ за один вариант</div>
+      <div class="compare-item"><span class="ic">⏳</span> Ждать 1–3 дня</div>
+      <div class="compare-item"><span class="ic">🎵</span> Максимум 2–3 варианта</div>
+      <div class="compare-item"><span class="ic">🔁</span> Каждый раз платить заново</div>
+      <div class="compare-item"><span class="ic">😐</span> Чужое видение твоей идеи</div>
+    </div>
+    <div class="compare-card good">
+      <h4>✓ Этот гайд</h4>
+      <div class="compare-item"><span class="ic">💚</span> 990 ₽ один раз навсегда</div>
+      <div class="compare-item"><span class="ic">⚡</span> Первая песня через 1 час</div>
+      <div class="compare-item"><span class="ic">🎵</span> 10 вариантов каждый день</div>
+      <div class="compare-item"><span class="ic">♾️</span> Создавай сколько угодно бесплатно</div>
+      <div class="compare-item"><span class="ic">🎨</span> Твоё видение, твой трек</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICE -->
+<section class="price-section">
+  <p class="section-label">Стоимость</p>
+  <h2>Один раз — навсегда</h2>
+  <div class="price-card">
+    <div class="price-big">990 ₽</div>
+    <p class="price-sub">единоразовая оплата, никаких подписок</p>
+    <div class="price-includes">
+      <div class="price-line"><span class="check">✓</span> PDF-гайд с пошаговой инструкцией и скриншотами</div>
+      <div class="price-line"><span class="check">✓</span> Чек-лист «от идеи до готовой песни»</div>
+      <div class="price-line"><span class="check">✓</span> Шаблоны промтов для 3 случаев</div>
+      <div class="price-line"><span class="check">✓</span> PDF приходит на email сразу после оплаты</div>
+    </div>
+    <a href="СЮДА_ССЫЛКУ_НА_PRODAMUS" class="btn-main" style="display:block; text-align:center;">Купить за 990 ₽ →</a>
+  </div>
+</section>
+
+<footer>
+  <p>Автор: Дмитрий · По вопросам пишите в Instagram</p>
+  <p style="margin-top:8px; font-size:12px; opacity:0.5;">После оплаты через Prodamus PDF придёт на ваш email автоматически</p>
+</footer>
+
+</body>
+</html>
